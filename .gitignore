@@ -1,0 +1,23 @@
+
+# Maven
+target/
+
+# Java
+*.class
+*.log
+
+# NetBeans
+nbproject/private/
+
+# IDEs
+.idea/
+.vscode/
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
