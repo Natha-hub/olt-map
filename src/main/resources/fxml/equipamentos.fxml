@@ -1,11 +1,137 @@
-<?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.oltmap.controller.EquipamentoController">
-    
-</AnchorPane>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.oltmap.controller.EquipamentoController"
+      spacing="18"
+      style="-fx-background-color: #F1F5F9;">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="Gerenciamento de equipamentos"
+               style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+
+        <Label text="Cadastre e gerencie OLTs e switches da infraestrutura"
+               style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+    </VBox>
+
+    <!-- FORMULARIO -->
+
+    <VBox spacing="12"
+          style="-fx-background-color: white; -fx-background-radius: 10;">
+
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <Label text="Dados do equipamento"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="15" vgap="12">
+
+            <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="campoNome"
+                       promptText="Ex: OLT-CENTRO-01"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="comboTipo"
+                      promptText="Selecione"
+                      maxWidth="Infinity"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+            <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="campoModelo"
+                       promptText="Ex: Parks"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="IP de gerência:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="campoIp"
+                       promptText="Ex: 192.168.1.1"
+                       GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+            <Label text="Descrição:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextArea fx:id="campoDescricao"
+                      promptText="Informações adicionais"
+                      prefRowCount="2"
+                      wrapText="true"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="2"
+                      GridPane.columnSpan="3"/>
+
+        </GridPane>
+
+        <HBox spacing="10">
+
+            <Button text="Salvar"
+                    onAction="#salvarEquipamento"
+                    style="-fx-background-color: #1D4ED8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+
+            <Button text="Limpar"
+                    onAction="#limparFormulario"
+                    style="-fx-cursor: hand;"/>
+
+            <Button text="Excluir selecionado"
+                    onAction="#excluirEquipamento"
+                    style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-cursor: hand;"/>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- TABELA -->
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+
+        <Label text="Equipamentos cadastrados"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="tabelaEquipamentos"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="colunaId"
+                             text="ID"
+                             prefWidth="55"/>
+
+                <TableColumn fx:id="colunaNome"
+                             text="Nome"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colunaTipo"
+                             text="Tipo"
+                             prefWidth="100"/>
+
+                <TableColumn fx:id="colunaModelo"
+                             text="Modelo"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colunaIp"
+                             text="IP de gerência"
+                             prefWidth="140"/>
+
+            </columns>
+
+        </TableView>
+
+        <Label text="Selecione um equipamento na tabela para editar seus dados."
+               style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+
+    </VBox>
+
+</VBox>

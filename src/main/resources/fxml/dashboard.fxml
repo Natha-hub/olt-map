@@ -1,21 +1,73 @@
+
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="br.com.oltmap.controller.DashboardController"
-      spacing="10"
-      style="-fx-background-color: white; -fx-background-radius: 10;">
+      spacing="25"
+      style="-fx-background-color: #F1F5F9;">
 
     <padding>
-        <Insets top="25" right="25" bottom="25" left="25"/>
+        <Insets top="10" right="10" bottom="10" left="10"/>
     </padding>
 
-    <Label text="Bem-vindo ao OLT Map"
-           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <VBox spacing="5">
+        <Label text="Visão geral da infraestrutura"
+               style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
 
-    <Label text="Gerenciamento da infraestrutura de telecomunicações"
-           style="-fx-font-size: 14px; -fx-text-fill: #64748B;"/>
+        <Label text="Resumo dos equipamentos e conexões cadastrados no sistema"
+               style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+    </VBox>
+
+    <HBox spacing="15">
+
+        <VBox spacing="12" prefWidth="160" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 10;">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Equipamentos" style="-fx-text-fill: #64748B;"/>
+            <Label fx:id="totalEquipamentos" text="0"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="12" prefWidth="160" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 10;">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="OLTs" style="-fx-text-fill: #64748B;"/>
+            <Label fx:id="totalOlts" text="0"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="12" prefWidth="160" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 10;">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Switches" style="-fx-text-fill: #64748B;"/>
+            <Label fx:id="totalSwitches" text="0"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="15">
+
+        <VBox spacing="12" prefWidth="160" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 10;">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="VLANs cadastradas" style="-fx-text-fill: #64748B;"/>
+            <Label fx:id="totalVlans" text="0"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+        </VBox>
+
+        <VBox spacing="12" prefWidth="160" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-background-radius: 10;">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Conexões cadastradas" style="-fx-text-fill: #64748B;"/>
+            <Label fx:id="totalConexoes" text="0"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+        </VBox>
+
+    </HBox>
 
 </VBox>
