@@ -1,13 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package br.com.oltmap.pesistencia;
+package br.com.oltmap.persistencia;
 
-/**
- *
- * @author pc
- */
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
 public class JPAUtil {
-    
+
+    private static final EntityManagerFactory FACTORY =
+            Persistence.createEntityManagerFactory("OltMapPU");
+
+    public static EntityManager getEntityManager() {
+        return FACTORY.createEntityManager();
+    }
+
+    public static void fechar() {
+        if (FACTORY.isOpen()) {
+            FACTORY.close();
+        }
+    }
 }
