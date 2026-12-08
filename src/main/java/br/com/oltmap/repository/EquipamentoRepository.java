@@ -1,3 +1,4 @@
+
 package br.com.oltmap.repository;
 
 import br.com.oltmap.model.Equipamento;
@@ -7,20 +8,29 @@ import java.util.List;
 
 public class EquipamentoRepository {
 
-    public void salvar(Equipamento equipamento) {
+    public Equipamento salvar(Equipamento equipamento) {
         EntityManager em = JPAUtil.getEntityManager();
 
         try {
             em.getTransaction().begin();
-            em.persist(equipamento);
+
+            Equipamento salvo;
+
+            if (equipamento.getId() == null) {
+                em.persist(equipamento);
+                salvo = equipamento;
+            } else {
+                salvo = em.merge(equipamento);
+            }
+
             em.getTransaction().commit();
+            return salvo;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
             throw e;
-
         } finally {
             em.close();
         }
@@ -34,7 +44,6 @@ public class EquipamentoRepository {
                     "SELECT e FROM Equipamento e ORDER BY e.nome",
                     Equipamento.class
             ).getResultList();
-
         } finally {
             em.close();
         }
@@ -45,7 +54,6 @@ public class EquipamentoRepository {
 
         try {
             return em.find(Equipamento.class, id);
-
         } finally {
             em.close();
         }
@@ -70,7 +78,6 @@ public class EquipamentoRepository {
                 em.getTransaction().rollback();
             }
             throw e;
-
         } finally {
             em.close();
         }

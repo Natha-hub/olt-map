@@ -1,3 +1,4 @@
+
 package br.com.oltmap.repository;
 
 import br.com.oltmap.model.VLAN;
@@ -7,20 +8,29 @@ import java.util.List;
 
 public class VLANRepository {
 
-    public void salvar(VLAN vlan) {
+    public VLAN salvar(VLAN vlan) {
         EntityManager em = JPAUtil.getEntityManager();
 
         try {
             em.getTransaction().begin();
-            em.persist(vlan);
+
+            VLAN salvo;
+
+            if (vlan.getId() == null) {
+                em.persist(vlan);
+                salvo = vlan;
+            } else {
+                salvo = em.merge(vlan);
+            }
+
             em.getTransaction().commit();
+            return salvo;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
             throw e;
-
         } finally {
             em.close();
         }
@@ -34,7 +44,6 @@ public class VLANRepository {
                     "SELECT v FROM VLAN v ORDER BY v.numero",
                     VLAN.class
             ).getResultList();
-
         } finally {
             em.close();
         }
@@ -45,7 +54,6 @@ public class VLANRepository {
 
         try {
             return em.find(VLAN.class, id);
-
         } finally {
             em.close();
         }
@@ -70,7 +78,6 @@ public class VLANRepository {
                 em.getTransaction().rollback();
             }
             throw e;
-
         } finally {
             em.close();
         }

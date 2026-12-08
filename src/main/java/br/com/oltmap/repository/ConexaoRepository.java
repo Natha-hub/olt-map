@@ -26,19 +26,23 @@ public class ConexaoRepository {
         }
     }
 
-    public List<Conexao> listarTodas() {
-        EntityManager em = JPAUtil.getEntityManager();
+    
+public List<Conexao> listarTodas() {
+    EntityManager em = JPAUtil.getEntityManager();
 
-        try {
-            return em.createQuery(
-                    "SELECT c FROM Conexao c",
-                    Conexao.class
-            ).getResultList();
+    try {
+        return em.createQuery(
+                "SELECT c FROM Conexao c "
+                + "JOIN FETCH c.equipamentoOrigem "
+                + "JOIN FETCH c.equipamentoDestino",
+                Conexao.class
+        ).getResultList();
 
-        } finally {
-            em.close();
-        }
+    } finally {
+        em.close();
     }
+}
+
 
     public void excluir(Long id) {
         EntityManager em = JPAUtil.getEntityManager();
