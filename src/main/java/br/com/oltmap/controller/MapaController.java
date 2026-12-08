@@ -1,17 +1,12 @@
 package br.com.oltmap.controller;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+import javafx.fxml.FXML;
 
-import java.net.URL;
-import java.util.ResourceBundle;
+public class MapaController {
 
+    @FXML
+    public void initialize() {
+        System.out.println("Tela do mapa carregada!");
+    }
 
-/**
- * FXML Controller class
- *
- * @author pc
- */
-
+}
