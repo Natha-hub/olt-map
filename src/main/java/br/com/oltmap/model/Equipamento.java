@@ -30,18 +30,15 @@ public class Equipamento {
     @Column(length = 100)
     private String comunidadeSnmp = "rbmonitor";
 
-    @Column
-    private int portaSnmp = 161;
+    private Integer portaSnmp = 161;
 
-    @Column
-    private int indiceInterface = 1;
+    private Integer indiceInterface = 1;
 
     // Configurações SSH
     @Column(length = 100)
     private String usuarioSsh;
 
-    @Column
-    private int portaSsh = 22;
+    private Integer portaSsh = 22;
 
     public Equipamento() {
     }
@@ -107,19 +104,19 @@ public class Equipamento {
         this.comunidadeSnmp = comunidadeSnmp;
     }
 
-    public int getPortaSnmp() {
+    public Integer getPortaSnmp() {
         return portaSnmp;
     }
 
-    public void setPortaSnmp(int portaSnmp) {
+    public void setPortaSnmp(Integer portaSnmp) {
         this.portaSnmp = portaSnmp;
     }
 
-    public int getIndiceInterface() {
+    public Integer getIndiceInterface() {
         return indiceInterface;
     }
 
-    public void setIndiceInterface(int indiceInterface) {
+    public void setIndiceInterface(Integer indiceInterface) {
         this.indiceInterface = indiceInterface;
     }
 
@@ -131,11 +128,11 @@ public class Equipamento {
         this.usuarioSsh = usuarioSsh;
     }
 
-    public int getPortaSsh() {
+    public Integer getPortaSsh() {
         return portaSsh;
     }
 
-    public void setPortaSsh(int portaSsh) {
+    public void setPortaSsh(Integer portaSsh) {
         this.portaSsh = portaSsh;
     }
 }

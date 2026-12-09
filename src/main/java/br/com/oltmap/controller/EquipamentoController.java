@@ -11,7 +11,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -33,12 +32,14 @@ public class EquipamentoController {
     @FXML
     private TextArea campoDescricao;
 
-    @FXML private TextField campoComunidadeSnmp;
-    @FXML private TextField campoIndiceInterface;
-    @FXML private TextField campoUsuarioSsh;
+    @FXML
+    private TextField campoComunidadeSnmp;
 
     @FXML
-    private ComboBox<String> comboTipo;
+    private TextField campoIndiceInterface;
+
+    @FXML
+    private TextField campoUsuarioSsh;
 
     @FXML
     private TableView<Equipamento> tabelaEquipamentos;
@@ -48,9 +49,6 @@ public class EquipamentoController {
 
     @FXML
     private TableColumn<Equipamento, String> colunaNome;
-
-    @FXML
-    private TableColumn<Equipamento, String> colunaTipo;
 
     @FXML
     private TableColumn<Equipamento, String> colunaModelo;
@@ -64,10 +62,6 @@ public class EquipamentoController {
     @FXML
     public void initialize() {
 
-        comboTipo.setItems(
-                FXCollections.observableArrayList("ROTEADOR", "OLT", "SWITCH")
-        );
-
         configurarTabela();
 
         tabelaEquipamentos.getSelectionModel()
@@ -78,7 +72,7 @@ public class EquipamentoController {
 
         carregarEquipamentos();
 
-        System.out.println("Tela de equipamentos carregada!");
+        System.out.println("Tela de roteadores carregada!");
     }
 
     private void configurarTabela() {
@@ -89,10 +83,6 @@ public class EquipamentoController {
 
         colunaNome.setCellValueFactory(
                 new PropertyValueFactory<>("nome")
-        );
-
-        colunaTipo.setCellValueFactory(
-                new PropertyValueFactory<>("tipo")
         );
 
         colunaModelo.setCellValueFactory(
@@ -107,6 +97,7 @@ public class EquipamentoController {
     private void carregarEquipamentos() {
 
         try {
+
             ObservableList<Equipamento> equipamentos =
                     FXCollections.observableArrayList(
                             repository.listarTodos()
@@ -115,11 +106,13 @@ public class EquipamentoController {
             tabelaEquipamentos.setItems(equipamentos);
 
         } catch (Exception e) {
+
             e.printStackTrace();
+
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Erro",
-                    "Não foi possível carregar os equipamentos."
+                    "Não foi possível carregar os roteadores."
             );
         }
     }
@@ -131,25 +124,60 @@ public class EquipamentoController {
         }
 
         campoNome.setText(equipamento.getNome());
-        comboTipo.setValue(equipamento.getTipo());
         campoModelo.setText(equipamento.getModelo());
         campoIp.setText(equipamento.getIpGerencia());
         campoDescricao.setText(equipamento.getDescricao());
-        campoComunidadeSnmp.setText(equipamento.getComunidadeSnmp());
-        campoIndiceInterface.setText(String.valueOf(equipamento.getIndiceInterface()));
+
+        campoComunidadeSnmp.setText(
+                equipamento.getComunidadeSnmp() == null
+                        ? "rbmonitor"
+                        : equipamento.getComunidadeSnmp()
+        );
+
+        campoIndiceInterface.setText(
+                equipamento.getIndiceInterface() == null
+                        ? "1"
+                        : String.valueOf(equipamento.getIndiceInterface())
+        );
+
         campoUsuarioSsh.setText(equipamento.getUsuarioSsh());
     }
 
     @FXML
     private void salvarEquipamento() {
 
-        if (campoNome.getText().isBlank()
-                || comboTipo.getValue() == null) {
+        if (campoNome.getText() == null
+                || campoNome.getText().isBlank()) {
 
             mostrarAlerta(
                     Alert.AlertType.WARNING,
-                    "Campos obrigatórios",
-                    "Informe o nome e o tipo do equipamento."
+                    "Campo obrigatório",
+                    "Informe o nome do roteador."
+            );
+
+            return;
+        }
+
+        int indiceInterface;
+
+        try {
+
+            String indiceTexto = campoIndiceInterface.getText().trim();
+
+            indiceInterface = indiceTexto.isBlank()
+                    ? 1
+                    : Integer.parseInt(indiceTexto);
+
+            if (indiceInterface <= 0) {
+                throw new NumberFormatException();
+            }
+
+        } catch (NumberFormatException e) {
+
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "ifIndex inválido",
+                    "Informe um índice de interface numérico maior que zero."
             );
 
             return;
@@ -170,13 +198,22 @@ public class EquipamentoController {
             }
 
             equipamento.setNome(campoNome.getText().trim());
-            equipamento.setTipo(comboTipo.getValue());
+
+            // Todos os equipamentos deste sistema são roteadores MikroTik.
+            equipamento.setTipo("ROTEADOR");
+
             equipamento.setModelo(campoModelo.getText().trim());
             equipamento.setIpGerencia(campoIp.getText().trim());
             equipamento.setDescricao(campoDescricao.getText().trim());
-            equipamento.setComunidadeSnmp(campoComunidadeSnmp.getText().trim().isBlank()
-                    ? "rbmonitor" : campoComunidadeSnmp.getText().trim());
-            equipamento.setIndiceInterface(Integer.parseInt(campoIndiceInterface.getText().trim()));
+
+            String comunidade = campoComunidadeSnmp.getText().trim();
+
+            equipamento.setComunidadeSnmp(
+                    comunidade.isBlank() ? "rbmonitor" : comunidade
+            );
+
+            equipamento.setIndiceInterface(indiceInterface);
+
             equipamento.setUsuarioSsh(campoUsuarioSsh.getText().trim());
 
             repository.salvar(equipamento);
@@ -185,8 +222,8 @@ public class EquipamentoController {
                     Alert.AlertType.INFORMATION,
                     "Sucesso",
                     selecionado == null
-                            ? "Equipamento cadastrado com sucesso."
-                            : "Equipamento atualizado com sucesso."
+                            ? "Roteador cadastrado com sucesso."
+                            : "Roteador atualizado com sucesso."
             );
 
             limparFormulario();
@@ -199,7 +236,7 @@ public class EquipamentoController {
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Erro ao salvar",
-                    "Não foi possível salvar o equipamento."
+                    "Não foi possível salvar o roteador: " + e.getMessage()
             );
         }
     }
@@ -215,8 +252,8 @@ public class EquipamentoController {
 
             mostrarAlerta(
                     Alert.AlertType.WARNING,
-                    "Nenhum equipamento selecionado",
-                    "Selecione um equipamento na tabela."
+                    "Nenhum roteador selecionado",
+                    "Selecione um roteador na tabela."
             );
 
             return;
@@ -225,7 +262,8 @@ public class EquipamentoController {
         Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
 
         confirmacao.setTitle("Confirmar exclusão");
-        confirmacao.setHeaderText("Excluir equipamento?");
+        confirmacao.setHeaderText("Excluir roteador?");
+
         confirmacao.setContentText(
                 "Deseja realmente excluir " + selecionado.getNome() + "?"
         );
@@ -249,7 +287,7 @@ public class EquipamentoController {
                 mostrarAlerta(
                         Alert.AlertType.ERROR,
                         "Erro ao excluir",
-                        "Não foi possível excluir o equipamento. "
+                        "Não foi possível excluir o roteador. "
                         + "Verifique se existem conexões associadas a ele."
                 );
             }
@@ -265,11 +303,11 @@ public class EquipamentoController {
         campoModelo.clear();
         campoIp.clear();
         campoDescricao.clear();
+
         campoComunidadeSnmp.setText("rbmonitor");
         campoIndiceInterface.setText("1");
-        campoUsuarioSsh.clear();
 
-        comboTipo.setValue(null);
+        campoUsuarioSsh.clear();
     }
 
     private void mostrarAlerta(
