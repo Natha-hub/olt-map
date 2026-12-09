@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
@@ -44,10 +43,6 @@
 
             <Label text="REDE"
                    styleClass="menu-section"/>
-
-            <Button text="VLANs"
-                    onAction="#abrirVlans"
-                    styleClass="menu-button"/>
 
             <Label text="ROUTER MONITOR • V1.0"
                    styleClass="sidebar-footer"/>

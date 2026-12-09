@@ -2,6 +2,7 @@
 package br.com.oltmap.controller;
 
 import java.io.IOException;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -32,32 +33,48 @@ public class MainController {
     }
 
     @FXML
-    private void abrirVlans() {
-        carregarTela("VLANs", "/fxml/vlans.fxml");
-    }
-
-    @FXML
     private void abrirMonitoramento() {
-        carregarTela(
-            "Monitoramento",
-            "/fxml/monitoramento.fxml"
-        );
+        carregarTela("Monitoramento", "/fxml/monitoramento.fxml");
     }
 
     private void carregarTela(String titulo, String caminho) {
+
         try {
-            FXMLLoader loader = new FXMLLoader(
-                getClass().getResource(caminho)
-            );
+            // Verifica se o arquivo FXML existe
+            var recurso = getClass().getResource(caminho);
+
+            if (recurso == null) {
+                throw new IOException(
+                    "FXML não encontrado: " + caminho
+                );
+            }
+
+            // Carrega a tela
+            FXMLLoader loader = new FXMLLoader(recurso);
 
             Node tela = loader.load();
 
+            // Atualiza o conteúdo principal
             areaConteudo.getChildren().setAll(tela);
+
+            // Atualiza o título da página
             tituloPagina.setText(titulo);
 
-        } catch (IOException | NullPointerException e) {
+        } catch (Exception e) {
+
+            System.err.println(
+                "Erro ao carregar a tela: " + titulo
+            );
+
+            System.err.println(
+                "Arquivo FXML: " + caminho
+            );
+
             e.printStackTrace();
-            tituloPagina.setText("Erro ao carregar: " + titulo);
+
+            tituloPagina.setText(
+                "Erro ao carregar: " + titulo
+            );
         }
     }
 }

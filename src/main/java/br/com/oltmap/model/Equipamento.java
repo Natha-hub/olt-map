@@ -2,8 +2,6 @@
 package br.com.oltmap.model;
 
 import jakarta.persistence.*;
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 @Table(name = "equipamentos")
@@ -28,25 +26,22 @@ public class Equipamento {
     @Column(length = 255)
     private String descricao;
 
+    // Configurações SNMP
     @Column(length = 100)
     private String comunidadeSnmp = "rbmonitor";
 
-    private Integer portaSnmp = 161;
+    @Column
+    private int portaSnmp = 161;
 
-    private Integer indiceInterface = 1;
+    @Column
+    private int indiceInterface = 1;
 
-    @Column(length = 80)
+    // Configurações SSH
+    @Column(length = 100)
     private String usuarioSsh;
 
-    private Integer portaSsh = 22;
-
-    @ManyToMany
-    @JoinTable(
-        name = "equipamento_vlan",
-        joinColumns = @JoinColumn(name = "equipamento_id"),
-        inverseJoinColumns = @JoinColumn(name = "vlan_id")
-    )
-    private Set<VLAN> vlans = new HashSet<>();
+    @Column
+    private int portaSsh = 22;
 
     public Equipamento() {
     }
@@ -104,23 +99,43 @@ public class Equipamento {
         this.descricao = descricao;
     }
 
-    public String getComunidadeSnmp() { return comunidadeSnmp; }
-    public void setComunidadeSnmp(String v) { this.comunidadeSnmp = v; }
-    public Integer getPortaSnmp() { return portaSnmp; }
-    public void setPortaSnmp(Integer v) { this.portaSnmp = v; }
-    public Integer getIndiceInterface() { return indiceInterface; }
-    public void setIndiceInterface(Integer v) { this.indiceInterface = v; }
-    public String getUsuarioSsh() { return usuarioSsh; }
-    public void setUsuarioSsh(String v) { this.usuarioSsh = v; }
-    public Integer getPortaSsh() { return portaSsh; }
-    public void setPortaSsh(Integer v) { this.portaSsh = v; }
-
-    public Set<VLAN> getVlans() {
-        return vlans;
+    public String getComunidadeSnmp() {
+        return comunidadeSnmp;
     }
 
-    public void adicionarVlan(VLAN vlan) {
-        this.vlans.add(vlan);
-        vlan.getEquipamentos().add(this);
+    public void setComunidadeSnmp(String comunidadeSnmp) {
+        this.comunidadeSnmp = comunidadeSnmp;
+    }
+
+    public int getPortaSnmp() {
+        return portaSnmp;
+    }
+
+    public void setPortaSnmp(int portaSnmp) {
+        this.portaSnmp = portaSnmp;
+    }
+
+    public int getIndiceInterface() {
+        return indiceInterface;
+    }
+
+    public void setIndiceInterface(int indiceInterface) {
+        this.indiceInterface = indiceInterface;
+    }
+
+    public String getUsuarioSsh() {
+        return usuarioSsh;
+    }
+
+    public void setUsuarioSsh(String usuarioSsh) {
+        this.usuarioSsh = usuarioSsh;
+    }
+
+    public int getPortaSsh() {
+        return portaSsh;
+    }
+
+    public void setPortaSsh(int portaSsh) {
+        this.portaSsh = portaSsh;
     }
 }
