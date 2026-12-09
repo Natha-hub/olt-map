@@ -10,6 +10,8 @@
 
         <class>br.com.oltmap.model.Equipamento</class>
         <class>br.com.oltmap.model.Conexao</class>
+        <class>br.com.oltmap.model.UsuarioRB</class>
+        <class>br.com.oltmap.model.AcessoUsuarioRB</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
