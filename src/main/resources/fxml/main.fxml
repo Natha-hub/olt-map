@@ -39,6 +39,10 @@
                     onAction="#abrirVlans"
                     styleClass="menu-button"/>
 
+            <Button text="Monitoramento RB"
+                    onAction="#abrirMonitoramento"
+                    styleClass="menu-button"/>
+
             <Button text="Mapa da Rede"
                     onAction="#abrirMapa"
                     styleClass="menu-button"/>

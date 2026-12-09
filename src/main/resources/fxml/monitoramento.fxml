@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.oltmap.controller.MonitoramentoController"
+      spacing="14" style="-fx-background-color: #F1F5F9;">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+    <VBox spacing="4">
+        <Label text="Monitoramento de roteadores MikroTik"
+               style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+        <Label text="Disponibilidade ICMP, latência e tráfego SNMP da interface selecionada."
+               style="-fx-text-fill: #64748B;"/>
+    </VBox>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="botaoAtualizar" text="Atualizar agora" onAction="#atualizar"
+                style="-fx-background-color: #1D4ED8; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Abrir SSH do selecionado" onAction="#abrirSsh"/>
+        <Label fx:id="resumo" text="Aguardando consulta..." style="-fx-font-weight: bold;"/>
+    </HBox>
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNome" text="Roteador" prefWidth="145"/>
+            <TableColumn fx:id="colIp" text="IP" prefWidth="115"/>
+            <TableColumn fx:id="colStatus" text="Estado" prefWidth="85"/>
+            <TableColumn fx:id="colLatencia" text="Latência (ms)" prefWidth="95"/>
+            <TableColumn fx:id="colInterface" text="Interface SNMP" prefWidth="125"/>
+            <TableColumn fx:id="colRx" text="RX Mbps" prefWidth="85"/>
+            <TableColumn fx:id="colTx" text="TX Mbps" prefWidth="85"/>
+            <TableColumn fx:id="colDetalhe" text="Detalhe" prefWidth="230"/>
+        </columns>
+    </TableView>
+    <Label text="O tráfego é calculado pela variação dos contadores IF-MIB entre duas consultas. A primeira leitura estabelece a referência."
+           wrapText="true" style="-fx-text-fill: #64748B; -fx-font-size: 11px;"/>
+</VBox>

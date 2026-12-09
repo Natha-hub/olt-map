@@ -64,13 +64,28 @@
                        promptText="Ex: 192.168.1.1"
                        GridPane.columnIndex="3" GridPane.rowIndex="1"/>
 
-            <Label text="Descrição:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label text="Comunidade SNMP:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="campoComunidadeSnmp" text="rbmonitor"
+                       promptText="Comunidade somente leitura"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="ifIndex:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+            <TextField fx:id="campoIndiceInterface" text="1"
+                       promptText="Índice da interface"
+                       GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+            <Label text="Usuário SSH:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="campoUsuarioSsh"
+                       promptText="Usuário do RouterOS"
+                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Descrição:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
             <TextArea fx:id="campoDescricao"
                       promptText="Informações adicionais"
                       prefRowCount="2"
                       wrapText="true"
                       GridPane.columnIndex="1"
-                      GridPane.rowIndex="2"
+                      GridPane.rowIndex="4"
                       GridPane.columnSpan="3"/>
 
         </GridPane>
