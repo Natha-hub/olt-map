@@ -28,7 +28,7 @@ public class MainController {
 
     @FXML
     private void abrirEquipamentos() {
-        carregarTela("Equipamentos", "/fxml/equipamentos.fxml");
+        carregarTela("Roteadores", "/fxml/equipamentos.fxml");
     }
 
     @FXML
@@ -38,18 +38,16 @@ public class MainController {
 
     @FXML
     private void abrirMonitoramento() {
-        carregarTela("Monitoramento de Roteadores", "/fxml/monitoramento.fxml");
-    }
-
-    @FXML
-    private void abrirMapa() {
-        carregarTela("Mapa da Rede", "/fxml/mapa.fxml");
+        carregarTela(
+            "Monitoramento",
+            "/fxml/monitoramento.fxml"
+        );
     }
 
     private void carregarTela(String titulo, String caminho) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(caminho)
+                getClass().getResource(caminho)
             );
 
             Node tela = loader.load();

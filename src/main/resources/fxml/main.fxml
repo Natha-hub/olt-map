@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
@@ -23,31 +24,33 @@
                 <Insets top="25" right="15" bottom="20" left="15"/>
             </padding>
 
-            <Label text="OLT MAP" styleClass="logo"/>
+            <Label text="ROUTER MONITOR"
+                   styleClass="logo"/>
 
-            <Label text="INFRAESTRUTURA" styleClass="menu-section"/>
+            <Label text="MONITORAMENTO"
+                   styleClass="menu-section"/>
 
             <Button text="Dashboard"
                     onAction="#abrirDashboard"
                     styleClass="menu-button"/>
 
-            <Button text="Equipamentos"
+            <Button text="Roteadores"
                     onAction="#abrirEquipamentos"
                     styleClass="menu-button"/>
+
+            <Button text="Monitoramento SNMP"
+                    onAction="#abrirMonitoramento"
+                    styleClass="menu-button"/>
+
+            <Label text="REDE"
+                   styleClass="menu-section"/>
 
             <Button text="VLANs"
                     onAction="#abrirVlans"
                     styleClass="menu-button"/>
 
-            <Button text="Monitoramento RB"
-                    onAction="#abrirMonitoramento"
-                    styleClass="menu-button"/>
-
-            <Button text="Mapa da Rede"
-                    onAction="#abrirMapa"
-                    styleClass="menu-button"/>
-
-            <Label text="OLT MAP • V1.0" styleClass="sidebar-footer"/>
+            <Label text="ROUTER MONITOR • V1.0"
+                   styleClass="sidebar-footer"/>
 
         </VBox>
     </left>
@@ -59,9 +62,14 @@
                 <Label fx:id="tituloPagina"
                        text="Dashboard"
                        styleClass="page-title">
+
                     <BorderPane.margin>
-                        <Insets top="25" right="30" bottom="20" left="30"/>
+                        <Insets top="25"
+                                right="30"
+                                bottom="20"
+                                left="30"/>
                     </BorderPane.margin>
+
                 </Label>
             </top>
 
