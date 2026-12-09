@@ -1,4 +1,3 @@
-
 package br.com.oltmap.controller;
 
 import java.io.IOException;
@@ -11,20 +10,12 @@ import javafx.scene.layout.StackPane;
 
 public class MainController {
 
-    @FXML
-    private Label tituloPagina;
-
-    @FXML
-    private StackPane areaConteudo;
-
-    @FXML
-    private Button botaoDashboard;
-
-    @FXML
-    private Button botaoEquipamentos;
-
-    @FXML
-    private Button botaoMonitoramento;
+    @FXML private Label tituloPagina;
+    @FXML private StackPane areaConteudo;
+    @FXML private Button botaoDashboard;
+    @FXML private Button botaoEquipamentos;
+    @FXML private Button botaoMonitoramento;
+    @FXML private Button botaoUsuarios;
 
     @FXML
     public void initialize() {
@@ -44,6 +35,11 @@ public class MainController {
     @FXML
     private void abrirMonitoramento() {
         carregarTela("Monitoramento", "/fxml/monitoramento.fxml", botaoMonitoramento);
+    }
+
+    @FXML
+    private void abrirUsuarios() {
+        carregarTela("Usuários RB", "/fxml/usuarios.fxml", botaoUsuarios);
     }
 
     private void carregarTela(String titulo, String caminho, Button botaoAtivo) {
@@ -73,7 +69,8 @@ public class MainController {
         Button[] botoes = {
             botaoDashboard,
             botaoEquipamentos,
-            botaoMonitoramento
+            botaoMonitoramento,
+            botaoUsuarios
         };
 
         for (Button botao : botoes) {
@@ -82,8 +79,8 @@ public class MainController {
             }
         }
 
-        if (botaoAtivo != null &&
-            !botaoAtivo.getStyleClass().contains("navigation-button-active")) {
+        if (botaoAtivo != null
+                && !botaoAtivo.getStyleClass().contains("navigation-button-active")) {
             botaoAtivo.getStyleClass().add("navigation-button-active");
         }
     }

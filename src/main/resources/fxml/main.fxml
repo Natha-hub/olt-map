@@ -26,20 +26,14 @@
             <Label text="ROUTER MONITOR" styleClass="top-logo"/>
 
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="navigation-items">
-                <Button fx:id="botaoDashboard"
-                        text="Dashboard"
-                        onAction="#abrirDashboard"
-                        styleClass="navigation-button"/>
-
-                <Button fx:id="botaoEquipamentos"
-                        text="Roteadores"
-                        onAction="#abrirEquipamentos"
-                        styleClass="navigation-button"/>
-
-                <Button fx:id="botaoMonitoramento"
-                        text="Monitoramento"
-                        onAction="#abrirMonitoramento"
-                        styleClass="navigation-button"/>
+                <Button fx:id="botaoDashboard" text="Dashboard"
+                        onAction="#abrirDashboard" styleClass="navigation-button"/>
+                <Button fx:id="botaoEquipamentos" text="Roteadores"
+                        onAction="#abrirEquipamentos" styleClass="navigation-button"/>
+                <Button fx:id="botaoMonitoramento" text="Monitoramento"
+                        onAction="#abrirMonitoramento" styleClass="navigation-button"/>
+                <Button fx:id="botaoUsuarios" text="Usuários RB"
+                        onAction="#abrirUsuarios" styleClass="navigation-button"/>
             </HBox>
 
             <HBox HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT">
@@ -55,11 +49,7 @@
                     <padding>
                         <Insets top="25" right="34" bottom="18" left="34"/>
                     </padding>
-
-                    <Label fx:id="tituloPagina"
-                           text="Dashboard"
-                           styleClass="page-title"/>
-
+                    <Label fx:id="tituloPagina" text="Dashboard" styleClass="page-title"/>
                     <Label text="Visão geral da infraestrutura e dos roteadores MikroTik"
                            styleClass="page-subtitle"/>
                 </VBox>

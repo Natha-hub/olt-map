@@ -112,3 +112,53 @@
     -fx-text-fill: #334155;
     -fx-font-weight: bold;
 }
+
+
+/* Tela de usuários RB */
+.form-card,
+.table-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172B4D;
+}
+
+.field-section-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.count-label,
+.help-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.primary-button {
+    -fx-background-color: #1554D1;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 9px 14px;
+}
+
+.secondary-button {
+    -fx-background-color: #E8EDF5;
+    -fx-text-fill: #334155;
+    -fx-background-radius: 5px;
+    -fx-padding: 9px 14px;
+}
+
+.danger-button {
+    -fx-background-color: #FCE8E8;
+    -fx-text-fill: #B42318;
+    -fx-background-radius: 5px;
+    -fx-padding: 9px 14px;
+}
