@@ -10,7 +10,6 @@ public class OltMap extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/fxml/main.fxml")
         );
@@ -21,10 +20,10 @@ public class OltMap extends Application {
             getClass().getResource("/css/style.css").toExternalForm()
         );
 
-        stage.setTitle("OLT Map | Monitoramento e Infraestrutura de Telecom");
+        stage.setTitle("Router Monitor | Monitoramento de Rede");
         stage.setScene(scene);
-        stage.setMinWidth(800);
-        stage.setMinHeight(600);
+        stage.setMinWidth(900);
+        stage.setMinHeight(620);
         stage.show();
     }
 

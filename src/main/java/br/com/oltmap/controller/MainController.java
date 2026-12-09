@@ -2,10 +2,10 @@
 package br.com.oltmap.controller;
 
 import java.io.IOException;
-
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
@@ -18,63 +18,73 @@ public class MainController {
     private StackPane areaConteudo;
 
     @FXML
+    private Button botaoDashboard;
+
+    @FXML
+    private Button botaoEquipamentos;
+
+    @FXML
+    private Button botaoMonitoramento;
+
+    @FXML
     public void initialize() {
         abrirDashboard();
     }
 
     @FXML
     private void abrirDashboard() {
-        carregarTela("Dashboard", "/fxml/dashboard.fxml");
+        carregarTela("Dashboard", "/fxml/dashboard.fxml", botaoDashboard);
     }
 
     @FXML
     private void abrirEquipamentos() {
-        carregarTela("Roteadores", "/fxml/equipamentos.fxml");
+        carregarTela("Roteadores", "/fxml/equipamentos.fxml", botaoEquipamentos);
     }
 
     @FXML
     private void abrirMonitoramento() {
-        carregarTela("Monitoramento", "/fxml/monitoramento.fxml");
+        carregarTela("Monitoramento", "/fxml/monitoramento.fxml", botaoMonitoramento);
     }
 
-    private void carregarTela(String titulo, String caminho) {
-
+    private void carregarTela(String titulo, String caminho, Button botaoAtivo) {
         try {
-            // Verifica se o arquivo FXML existe
             var recurso = getClass().getResource(caminho);
 
             if (recurso == null) {
-                throw new IOException(
-                    "FXML não encontrado: " + caminho
-                );
+                throw new IOException("FXML não encontrado: " + caminho);
             }
 
-            // Carrega a tela
             FXMLLoader loader = new FXMLLoader(recurso);
-
             Node tela = loader.load();
 
-            // Atualiza o conteúdo principal
             areaConteudo.getChildren().setAll(tela);
-
-            // Atualiza o título da página
             tituloPagina.setText(titulo);
+            atualizarBotaoAtivo(botaoAtivo);
 
         } catch (Exception e) {
-
-            System.err.println(
-                "Erro ao carregar a tela: " + titulo
-            );
-
-            System.err.println(
-                "Arquivo FXML: " + caminho
-            );
-
+            System.err.println("Erro ao carregar a tela: " + titulo);
+            System.err.println("Arquivo FXML: " + caminho);
             e.printStackTrace();
+            tituloPagina.setText("Erro ao carregar: " + titulo);
+        }
+    }
 
-            tituloPagina.setText(
-                "Erro ao carregar: " + titulo
-            );
+    private void atualizarBotaoAtivo(Button botaoAtivo) {
+        Button[] botoes = {
+            botaoDashboard,
+            botaoEquipamentos,
+            botaoMonitoramento
+        };
+
+        for (Button botao : botoes) {
+            if (botao != null) {
+                botao.getStyleClass().remove("navigation-button-active");
+            }
+        }
+
+        if (botaoAtivo != null &&
+            !botaoAtivo.getStyleClass().contains("navigation-button-active")) {
+            botaoAtivo.getStyleClass().add("navigation-button-active");
         }
     }
 }
