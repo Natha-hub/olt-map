@@ -5,11 +5,11 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -20,69 +20,117 @@
       styleClass="user-screen"
       prefHeight="560.0">
 
-    <VBox spacing="12.0" prefWidth="310.0" minWidth="290.0"
+    <VBox spacing="10.0"
+          prefWidth="310.0"
+          minWidth="290.0"
           styleClass="form-card">
+
         <padding>
             <Insets top="20" right="20" bottom="20" left="20"/>
         </padding>
 
-        <Label text="Cadastro de usuário" styleClass="section-title"/>
+        <Label text="Cadastro de usuário"
+               styleClass="section-title"/>
 
         <VBox spacing="5.0">
             <Label text="Nome de usuário"/>
-            <TextField fx:id="campoNomeUsuario" promptText="Ex.: tecnico.rede"/>
+            <TextField fx:id="campoNomeUsuario"
+                       promptText="Ex.: tecnico.rede"/>
         </VBox>
 
         <VBox spacing="5.0">
-            <Label text="Perfil de permissão"/>
-            <ComboBox fx:id="comboPerfil" promptText="Selecione o perfil"
-                      maxWidth="Infinity"/>
+            <Label text="Senha"/>
+            <PasswordField fx:id="campoSenha"
+                           promptText="Senha do usuário"/>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Confirmar senha"/>
+            <PasswordField fx:id="campoConfirmarSenha"
+                           promptText="Digite a senha novamente"/>
         </VBox>
 
         <VBox spacing="5.0">
             <Label text="Descrição"/>
-            <TextArea fx:id="campoDescricao" promptText="Descrição do acesso"
-                      prefRowCount="3" wrapText="true"/>
+            <TextArea fx:id="campoDescricao"
+                      promptText="Descrição do acesso"
+                      prefRowCount="2"
+                      wrapText="true"/>
         </VBox>
 
-        <Label text="Roteadores vinculados" styleClass="field-section-title"/>
-        <ListView fx:id="listaRoteadores" prefHeight="150.0"
+        <Label text="Roteadores vinculados"
+               styleClass="field-section-title"/>
+
+        <ListView fx:id="listaRoteadores"
+                  prefHeight="130.0"
                   VBox.vgrow="ALWAYS"/>
 
         <HBox spacing="8.0">
-            <Button text="Salvar" onAction="#salvarUsuario"
-                    styleClass="primary-button" HBox.hgrow="ALWAYS"/>
-            <Button text="Limpar" onAction="#limparFormulario"
-                    styleClass="secondary-button" HBox.hgrow="ALWAYS"/>
+            <Button text="Salvar"
+                    onAction="#salvarUsuario"
+                    styleClass="primary-button"
+                    HBox.hgrow="ALWAYS"/>
+
+            <Button text="Limpar"
+                    onAction="#limparFormulario"
+                    styleClass="secondary-button"
+                    HBox.hgrow="ALWAYS"/>
         </HBox>
-        <Button text="Excluir usuário" onAction="#excluirUsuario"
-                styleClass="danger-button" maxWidth="Infinity"/>
+
+        <Button text="Excluir usuário"
+                onAction="#excluirUsuario"
+                styleClass="danger-button"
+                maxWidth="Infinity"/>
+
     </VBox>
 
-    <VBox spacing="12.0" HBox.hgrow="ALWAYS" styleClass="table-card">
+    <VBox spacing="12.0"
+          HBox.hgrow="ALWAYS"
+          styleClass="table-card">
+
         <padding>
             <Insets top="20" right="20" bottom="20" left="20"/>
         </padding>
 
         <HBox alignment="CENTER_LEFT" spacing="10.0">
-            <Label text="Usuários cadastrados" styleClass="section-title"/>
-            <Label fx:id="labelQuantidade" text="0 usuários"
+            <Label text="Usuários cadastrados"
+                   styleClass="section-title"/>
+
+            <Label fx:id="labelQuantidade"
+                   text="0 usuários"
                    styleClass="count-label"/>
         </HBox>
 
-        <TableView fx:id="tabelaUsuarios" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tabelaUsuarios"
+                   VBox.vgrow="ALWAYS">
+
             <columns>
-                <TableColumn fx:id="colunaNome" text="Usuário" prefWidth="150.0"/>
-                <TableColumn fx:id="colunaPerfil" text="Perfil" prefWidth="140.0"/>
-                <TableColumn fx:id="colunaRoteadores" text="Roteadores" prefWidth="220.0"/>
-                <TableColumn fx:id="colunaStatus" text="Status" prefWidth="90.0"/>
+                <TableColumn fx:id="colunaNome"
+                             text="Usuário"
+                             prefWidth="130.0"/>
+
+                <TableColumn fx:id="colunaDescricao"
+                             text="Descrição"
+                             prefWidth="180.0"/>
+
+                <TableColumn fx:id="colunaRoteadores"
+                             text="Roteadores"
+                             prefWidth="200.0"/>
+
+                <TableColumn fx:id="colunaStatus"
+                             text="Status"
+                             prefWidth="80.0"/>
             </columns>
+
             <placeholder>
                 <Label text="Nenhum usuário cadastrado."/>
             </placeholder>
+
         </TableView>
 
         <Label text="Selecione um usuário na tabela para editar seus dados."
                styleClass="help-text"/>
+
     </VBox>
+
 </HBox>

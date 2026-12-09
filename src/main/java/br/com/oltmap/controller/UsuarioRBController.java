@@ -1,3 +1,4 @@
+
 package br.com.oltmap.controller;
 
 import br.com.oltmap.model.AcessoUsuarioRB;
@@ -19,31 +20,38 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.util.StringConverter;
 
 public class UsuarioRBController {
 
+    private static final String PERFIL_PADRAO = "TECNICO_REDE";
+
     @FXML private TextField campoNomeUsuario;
-    @FXML private ComboBox<String> comboPerfil;
+    @FXML private PasswordField campoSenha;
+    @FXML private PasswordField campoConfirmarSenha;
     @FXML private TextArea campoDescricao;
     @FXML private ListView<CheckBox> listaRoteadores;
+
     @FXML private TableView<UsuarioRB> tabelaUsuarios;
     @FXML private TableColumn<UsuarioRB, String> colunaNome;
-    @FXML private TableColumn<UsuarioRB, String> colunaPerfil;
+    @FXML private TableColumn<UsuarioRB, String> colunaDescricao;
     @FXML private TableColumn<UsuarioRB, String> colunaRoteadores;
     @FXML private TableColumn<UsuarioRB, String> colunaStatus;
+
     @FXML private Label labelQuantidade;
 
-    private final UsuarioRBRepository usuarioRepository = new UsuarioRBRepository();
-    private final EquipamentoRepository equipamentoRepository = new EquipamentoRepository();
+    private final UsuarioRBRepository usuarioRepository =
+            new UsuarioRBRepository();
+
+    private final EquipamentoRepository equipamentoRepository =
+            new EquipamentoRepository();
 
     private final ObservableList<UsuarioRB> usuarios =
             FXCollections.observableArrayList();
@@ -52,26 +60,22 @@ public class UsuarioRBController {
 
     @FXML
     public void initialize() {
-        configurarPerfis();
         configurarTabela();
         carregarRoteadores();
         carregarUsuarios();
 
-        tabelaUsuarios.getSelectionModel().selectedItemProperty()
-                .addListener((obs, anterior, selecionado) -> preencherFormulario(selecionado));
-    }
-
-    private void configurarPerfis() {
-        comboPerfil.setItems(FXCollections.observableArrayList(
-                "LEITURA",
-                "TECNICO_REDE",
-                "ADMINISTRADOR"
-        ));
+        tabelaUsuarios.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, anterior, selecionado) ->
+                        preencherFormulario(selecionado));
     }
 
     private void configurarTabela() {
-        colunaNome.setCellValueFactory(new PropertyValueFactory<>("nomeUsuario"));
-        colunaPerfil.setCellValueFactory(new PropertyValueFactory<>("perfilPermissao"));
+        colunaNome.setCellValueFactory(
+                new PropertyValueFactory<>("nomeUsuario"));
+
+        colunaDescricao.setCellValueFactory(
+                new PropertyValueFactory<>("descricao"));
 
         colunaRoteadores.setCellValueFactory(celula -> {
             String nomes = celula.getValue().getAcessos().stream()
@@ -79,14 +83,15 @@ public class UsuarioRBController {
                     .filter(e -> e != null)
                     .map(Equipamento::getNome)
                     .collect(Collectors.joining(", "));
+
             return new javafx.beans.property.SimpleStringProperty(nomes);
         });
 
         colunaStatus.setCellValueFactory(celula -> {
             boolean ativo = celula.getValue().isAtivo();
+
             return new javafx.beans.property.SimpleStringProperty(
-                    ativo ? "Ativo" : "Inativo"
-            );
+                    ativo ? "Ativo" : "Inativo");
         });
 
         tabelaUsuarios.setItems(usuarios);
@@ -94,39 +99,51 @@ public class UsuarioRBController {
 
     private void carregarRoteadores() {
         try {
-            List<Equipamento> equipamentos = equipamentoRepository.listarTodos();
+            List<Equipamento> equipamentos =
+                    equipamentoRepository.listarTodos();
+
             caixasRoteadores.clear();
 
-            ObservableList<CheckBox> itens = FXCollections.observableArrayList();
+            ObservableList<CheckBox> itens =
+                    FXCollections.observableArrayList();
 
             for (Equipamento equipamento : equipamentos) {
                 CheckBox checkBox = new CheckBox(
-                        equipamento.getNome() + " (" + equipamento.getIpGerencia() + ")"
-                );
+                        equipamento.getNome()
+                        + " (" + equipamento.getIpGerencia() + ")");
+
                 checkBox.setUserData(equipamento.getId());
+
                 caixasRoteadores.add(checkBox);
                 itens.add(checkBox);
             }
 
             listaRoteadores.setItems(itens);
-            listaRoteadores.setCellFactory(lv -> new javafx.scene.control.ListCell<>() {
+
+            listaRoteadores.setCellFactory(lv ->
+                    new javafx.scene.control.ListCell<>() {
                 @Override
                 protected void updateItem(CheckBox item, boolean vazio) {
                     super.updateItem(item, vazio);
+
                     setText(null);
                     setGraphic(vazio || item == null ? null : item);
                 }
             });
 
             if (equipamentos.isEmpty()) {
-                mostrarAlerta(Alert.AlertType.INFORMATION,
+                mostrarAlerta(
+                        Alert.AlertType.INFORMATION,
                         "Nenhum roteador cadastrado",
                         "Cadastre um roteador antes de criar um usuário RB.");
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta(Alert.AlertType.ERROR, "Erro",
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Erro",
                     "Não foi possível carregar os roteadores cadastrados.");
         }
     }
@@ -134,12 +151,18 @@ public class UsuarioRBController {
     private void carregarUsuarios() {
         try {
             usuarios.setAll(usuarioRepository.listarTodos());
+
             labelQuantidade.setText(
-                    usuarios.size() + (usuarios.size() == 1 ? " usuário" : " usuários")
-            );
+                    usuarios.size()
+                    + (usuarios.size() == 1
+                    ? " usuário" : " usuários"));
+
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta(Alert.AlertType.ERROR, "Erro",
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Erro",
                     "Não foi possível carregar os usuários.");
         }
     }
@@ -150,8 +173,14 @@ public class UsuarioRBController {
         }
 
         campoNomeUsuario.setText(usuario.getNomeUsuario());
-        comboPerfil.setValue(usuario.getPerfilPermissao());
-        campoDescricao.setText(usuario.getDescricao() == null ? "" : usuario.getDescricao());
+
+        campoDescricao.setText(
+                usuario.getDescricao() == null
+                ? "" : usuario.getDescricao());
+
+        // A senha nunca é recuperada do banco.
+        campoSenha.clear();
+        campoConfirmarSenha.clear();
 
         Set<Long> idsSelecionados = usuario.getAcessos().stream()
                 .map(AcessoUsuarioRB::getEquipamento)
@@ -161,6 +190,7 @@ public class UsuarioRBController {
 
         for (CheckBox checkBox : caixasRoteadores) {
             Long id = (Long) checkBox.getUserData();
+
             checkBox.setSelected(idsSelecionados.contains(id));
         }
     }
@@ -169,12 +199,42 @@ public class UsuarioRBController {
     private void salvarUsuario() {
         String nome = campoNomeUsuario.getText() == null
                 ? "" : campoNomeUsuario.getText().trim();
-        String perfil = comboPerfil.getValue();
 
-        if (nome.isBlank() || perfil == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Campos obrigatórios",
-                    "Informe o nome de usuário e selecione um perfil.");
+        String senha = campoSenha.getText();
+        String confirmarSenha = campoConfirmarSenha.getText();
+
+        if (nome.isBlank()) {
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Campo obrigatório",
+                    "Informe o nome de usuário.");
+
             return;
+        }
+
+        UsuarioRB selecionado =
+                tabelaUsuarios.getSelectionModel().getSelectedItem();
+
+        // No cadastro inicial, a senha é obrigatória.
+        if (selecionado == null && senha.isBlank()) {
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Senha obrigatória",
+                    "Informe a senha do usuário.");
+
+            return;
+        }
+
+        // Se informar uma senha durante a edição, exige confirmação.
+        if (!senha.isBlank() || !confirmarSenha.isBlank()) {
+            if (!senha.equals(confirmarSenha)) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Senhas diferentes",
+                        "A senha e a confirmação não são iguais.");
+
+                return;
+            }
         }
 
         List<Long> idsRoteadores = caixasRoteadores.stream()
@@ -183,19 +243,26 @@ public class UsuarioRBController {
                 .collect(Collectors.toList());
 
         if (idsRoteadores.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selecione roteadores",
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Selecione roteadores",
                     "Selecione pelo menos um roteador para vincular ao usuário.");
+
             return;
         }
 
-        UsuarioRB selecionado = tabelaUsuarios.getSelectionModel().getSelectedItem();
-
         try {
             UsuarioRB existente = usuarioRepository.buscarPorNome(nome);
+
             if (existente != null
-                    && (selecionado == null || !existente.getId().equals(selecionado.getId()))) {
-                mostrarAlerta(Alert.AlertType.WARNING, "Usuário já cadastrado",
+                    && (selecionado == null
+                    || !existente.getId().equals(selecionado.getId()))) {
+
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Usuário já cadastrado",
                         "Já existe um usuário com esse nome.");
+
                 return;
             }
 
@@ -203,55 +270,87 @@ public class UsuarioRBController {
                     ? new UsuarioRB() : selecionado;
 
             usuario.setNomeUsuario(nome);
-            usuario.setPerfilPermissao(perfil);
-            usuario.setDescricao(campoDescricao.getText() == null
+            usuario.setPerfilPermissao(PERFIL_PADRAO);
+
+            usuario.setDescricao(
+                    campoDescricao.getText() == null
                     ? "" : campoDescricao.getText().trim());
+
             usuario.setAtivo(true);
 
-            usuarioRepository.salvarComRoteadores(usuario, idsRoteadores);
+            usuarioRepository.salvarComRoteadores(
+                    usuario, idsRoteadores);
 
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Sucesso",
+            mostrarAlerta(
+                    Alert.AlertType.INFORMATION,
+                    "Cadastro local concluído",
                     selecionado == null
-                            ? "Usuário cadastrado com sucesso."
-                            : "Usuário atualizado com sucesso.");
+                    ? "Usuário cadastrado no sistema. "
+                      + "A criação nas RBs será feita na próxima etapa via SSH."
+                    : "Dados do usuário atualizados no sistema. "
+                      + "A alteração nas RBs será feita pela integração SSH.");
 
             limparFormulario();
             carregarUsuarios();
 
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta(Alert.AlertType.ERROR, "Erro ao salvar",
-                    "Não foi possível salvar o usuário. Verifique os dados e tente novamente.");
+
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Erro ao salvar",
+                    "Não foi possível salvar o usuário. "
+                    + "Verifique os dados e tente novamente.");
+
+        } finally {
+            // Não manter a senha na tela após a operação.
+            campoSenha.clear();
+            campoConfirmarSenha.clear();
         }
     }
 
     @FXML
     private void excluirUsuario() {
-        UsuarioRB selecionado = tabelaUsuarios.getSelectionModel().getSelectedItem();
+        UsuarioRB selecionado =
+                tabelaUsuarios.getSelectionModel().getSelectedItem();
 
         if (selecionado == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Nenhum usuário selecionado",
+            mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Nenhum usuário selecionado",
                     "Selecione um usuário na tabela.");
+
             return;
         }
 
-        Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert confirmacao =
+                new Alert(Alert.AlertType.CONFIRMATION);
+
         confirmacao.setTitle("Confirmar exclusão");
         confirmacao.setHeaderText("Excluir usuário?");
+
         confirmacao.setContentText(
-                "Deseja realmente excluir o usuário " + selecionado.getNomeUsuario() + "?"
-        );
+                "Deseja realmente excluir o usuário "
+                + selecionado.getNomeUsuario()
+                + " do cadastro local?");
 
         Optional<ButtonType> resultado = confirmacao.showAndWait();
 
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+        if (resultado.isPresent()
+                && resultado.get() == ButtonType.OK) {
+
             try {
                 usuarioRepository.excluir(selecionado.getId());
+
                 limparFormulario();
                 carregarUsuarios();
+
             } catch (Exception e) {
                 e.printStackTrace();
-                mostrarAlerta(Alert.AlertType.ERROR, "Erro ao excluir",
+
+                mostrarAlerta(
+                        Alert.AlertType.ERROR,
+                        "Erro ao excluir",
                         "Não foi possível excluir o usuário.");
             }
         }
@@ -260,17 +359,26 @@ public class UsuarioRBController {
     @FXML
     private void limparFormulario() {
         tabelaUsuarios.getSelectionModel().clearSelection();
+
         campoNomeUsuario.clear();
-        comboPerfil.setValue(null);
+        campoSenha.clear();
+        campoConfirmarSenha.clear();
         campoDescricao.clear();
+
         caixasRoteadores.forEach(cb -> cb.setSelected(false));
     }
 
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensagem) {
+    private void mostrarAlerta(
+            Alert.AlertType tipo,
+            String titulo,
+            String mensagem) {
+
         Alert alerta = new Alert(tipo);
+
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensagem);
+
         alerta.showAndWait();
     }
 }
