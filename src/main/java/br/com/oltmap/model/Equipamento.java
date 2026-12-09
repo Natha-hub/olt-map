@@ -28,6 +28,18 @@ public class Equipamento {
     @Column(length = 255)
     private String descricao;
 
+    @Column(length = 100)
+    private String comunidadeSnmp = "rbmonitor";
+
+    private Integer portaSnmp = 161;
+
+    private Integer indiceInterface = 1;
+
+    @Column(length = 80)
+    private String usuarioSsh;
+
+    private Integer portaSsh = 22;
+
     @ManyToMany
     @JoinTable(
         name = "equipamento_vlan",
@@ -91,6 +103,17 @@ public class Equipamento {
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
+
+    public String getComunidadeSnmp() { return comunidadeSnmp; }
+    public void setComunidadeSnmp(String v) { this.comunidadeSnmp = v; }
+    public Integer getPortaSnmp() { return portaSnmp; }
+    public void setPortaSnmp(Integer v) { this.portaSnmp = v; }
+    public Integer getIndiceInterface() { return indiceInterface; }
+    public void setIndiceInterface(Integer v) { this.indiceInterface = v; }
+    public String getUsuarioSsh() { return usuarioSsh; }
+    public void setUsuarioSsh(String v) { this.usuarioSsh = v; }
+    public Integer getPortaSsh() { return portaSsh; }
+    public void setPortaSsh(Integer v) { this.portaSsh = v; }
 
     public Set<VLAN> getVlans() {
         return vlans;

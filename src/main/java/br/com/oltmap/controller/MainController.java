@@ -37,6 +37,11 @@ public class MainController {
     }
 
     @FXML
+    private void abrirMonitoramento() {
+        carregarTela("Monitoramento de Roteadores", "/fxml/monitoramento.fxml");
+    }
+
+    @FXML
     private void abrirMapa() {
         carregarTela("Mapa da Rede", "/fxml/mapa.fxml");
     }

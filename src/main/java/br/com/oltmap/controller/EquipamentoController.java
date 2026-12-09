@@ -33,6 +33,10 @@ public class EquipamentoController {
     @FXML
     private TextArea campoDescricao;
 
+    @FXML private TextField campoComunidadeSnmp;
+    @FXML private TextField campoIndiceInterface;
+    @FXML private TextField campoUsuarioSsh;
+
     @FXML
     private ComboBox<String> comboTipo;
 
@@ -61,7 +65,7 @@ public class EquipamentoController {
     public void initialize() {
 
         comboTipo.setItems(
-                FXCollections.observableArrayList("OLT", "SWITCH")
+                FXCollections.observableArrayList("ROTEADOR", "OLT", "SWITCH")
         );
 
         configurarTabela();
@@ -131,6 +135,9 @@ public class EquipamentoController {
         campoModelo.setText(equipamento.getModelo());
         campoIp.setText(equipamento.getIpGerencia());
         campoDescricao.setText(equipamento.getDescricao());
+        campoComunidadeSnmp.setText(equipamento.getComunidadeSnmp());
+        campoIndiceInterface.setText(String.valueOf(equipamento.getIndiceInterface()));
+        campoUsuarioSsh.setText(equipamento.getUsuarioSsh());
     }
 
     @FXML
@@ -167,6 +174,10 @@ public class EquipamentoController {
             equipamento.setModelo(campoModelo.getText().trim());
             equipamento.setIpGerencia(campoIp.getText().trim());
             equipamento.setDescricao(campoDescricao.getText().trim());
+            equipamento.setComunidadeSnmp(campoComunidadeSnmp.getText().trim().isBlank()
+                    ? "rbmonitor" : campoComunidadeSnmp.getText().trim());
+            equipamento.setIndiceInterface(Integer.parseInt(campoIndiceInterface.getText().trim()));
+            equipamento.setUsuarioSsh(campoUsuarioSsh.getText().trim());
 
             repository.salvar(equipamento);
 
@@ -254,6 +265,9 @@ public class EquipamentoController {
         campoModelo.clear();
         campoIp.clear();
         campoDescricao.clear();
+        campoComunidadeSnmp.setText("rbmonitor");
+        campoIndiceInterface.setText("1");
+        campoUsuarioSsh.clear();
 
         comboTipo.setValue(null);
     }

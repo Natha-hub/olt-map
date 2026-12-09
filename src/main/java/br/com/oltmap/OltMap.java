@@ -21,7 +21,7 @@ public class OltMap extends Application {
             getClass().getResource("/css/style.css").toExternalForm()
         );
 
-        stage.setTitle("OLT Map - Infraestrutura de Telecomunicações");
+        stage.setTitle("OLT Map | Monitoramento e Infraestrutura de Telecom");
         stage.setScene(scene);
         stage.setMinWidth(800);
         stage.setMinHeight(600);
